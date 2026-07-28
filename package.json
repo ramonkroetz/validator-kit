@@ -43,5 +43,6 @@
   },
   "allowScripts": {
     "opencode-ai@1.18.8": true
-  }
+  },
+  "version": "1.0.0"
 }
