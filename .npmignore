@@ -1,0 +1,11 @@
+.github
+.opencode
+.vscode
+demo
+src
+.gitignore
+.nvmrc
+biome.json
+tsconfig.json
+vitest.config.ts
+vite.config.ts

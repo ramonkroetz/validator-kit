@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Validator Kit - Demo</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { font-family: system-ui, sans-serif; background: #f5f5f5; color: #222; padding: 2rem; }
+      .container { max-width: 720px; margin: 0 auto; }
+      h1 { margin-bottom: 0.25rem; }
+      .subtitle { color: #666; margin-bottom: 2rem; }
+      section { background: #fff; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+      h2 { font-size: 1.1rem; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #eee; }
+      .field { margin-bottom: 1rem; }
+      label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem; }
+      input, select { width: 100%; padding: 0.5rem 0.75rem; border: 1px solid #ccc; border-radius: 6px; font-size: 0.9rem; }
+      input:focus { outline: none; border-color: #4f6ef7; box-shadow: 0 0 0 2px rgba(79,110,247,0.15); }
+      .row { display: flex; gap: 1rem; }
+      .row .field { flex: 1; }
+      .error { font-size: 0.8rem; color: #e03c3c; min-height: 1.2rem; display: block; margin-top: 0.25rem; }
+      .success { font-size: 0.8rem; color: #1a9e4a; }
+      button { background: #4f6ef7; color: #fff; border: none; padding: 0.6rem 1.5rem; border-radius: 6px; font-size: 0.9rem; cursor: pointer; font-weight: 600; }
+      button:hover { background: #3b57d9; }
+      .inline-result { margin-left: 0.5rem; font-weight: 600; }
+      .file-preview { max-width: 200px; margin-top: 0.5rem; border-radius: 4px; }
+      .tag { display: inline-block; font-size: 0.7rem; background: #eef; color: #4f6ef7; padding: 0.15rem 0.5rem; border-radius: 4px; margin-left: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Validator Kit</h1>
+      <p class="subtitle">Validation functions demo</p>
+
+      <!-- Complete form -->
+      <section>
+        <h2>Form with composed validation</h2>
+        <form id="demo-form">
+          <div class="field">
+            <label>Name <span class="tag">required + minLength(3) + maxLength(100)</span></label>
+            <input name="name" id="name" placeholder="Your name" />
+            <span class="error" id="name-error"></span>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Email <span class="tag">required + email</span></label>
+              <input name="email" id="email" placeholder="name@example.com" />
+              <span class="error" id="email-error"></span>
+            </div>
+            <div class="field">
+              <label>URL <span class="tag">url</span></label>
+              <input name="url" id="url" placeholder="https://example.com" />
+              <span class="error" id="url-error"></span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>CPF <span class="tag">cpf</span></label>
+              <input name="cpf" id="cpf" placeholder="123.456.789-09" />
+              <span class="error" id="cpf-error"></span>
+            </div>
+            <div class="field">
+              <label>CNPJ <span class="tag">cnpj</span></label>
+              <input name="cnpj" id="cnpj" placeholder="11.222.333/0001-81" />
+              <span class="error" id="cnpj-error"></span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>CPF or CNPJ <span class="tag">cpfOrCnpj</span></label>
+              <input name="cpfOrCnpj" id="cpfOrCnpj" placeholder="123.456.789-09 or 11.222.333/0001-81" />
+              <span class="error" id="cpfOrCnpj-error"></span>
+            </div>
+            <div class="field">
+              <label>Date of Birth <span class="tag">date('DD/MM/YYYY') + minAge(18)</span></label>
+              <input name="dob" id="dob" placeholder="DD/MM/YYYY" />
+              <span class="error" id="dob-error"></span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Password <span class="tag">required + minLength(6)</span></label>
+              <input type="password" name="password" id="password" placeholder="Minimum 6 characters" />
+              <span class="error" id="password-error"></span>
+            </div>
+            <div class="field">
+              <label>Confirm Password <span class="tag">required + confirmPassword</span></label>
+              <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Repeat password" />
+              <span class="error" id="confirm-password-error"></span>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label>Age <span class="tag">number + min(18) + max(120)</span></label>
+              <input name="age" id="age" placeholder="18" />
+              <span class="error" id="age-error"></span>
+            </div>
+            <div class="field">
+              <label>Phone <span class="tag">onlyNumbers + length(11)</span></label>
+              <input name="phone" id="phone" placeholder="11999999999" />
+              <span class="error" id="phone-error"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Username <span class="tag">required + alphanumeric + minLength(3) + maxLength(20)</span></label>
+            <input name="username" id="username" placeholder="Letters and numbers only" />
+            <span class="error" id="username-error"></span>
+          </div>
+
+          <div class="field">
+            <label>Address <span class="tag">required + onlyLettersNumbersAccentsSpaces</span></label>
+            <input name="address" id="address" placeholder="123 Example St" />
+            <span class="error" id="address-error"></span>
+          </div>
+
+          <button type="submit">Validate All</button>
+        </form>
+      </section>
+
+      <!-- Direct CPF / CNPJ validation -->
+      <section>
+        <h2>Direct validation with isValidCpf / isValidCnpj</h2>
+        <div class="row">
+          <div class="field">
+            <label>CPF</label>
+            <input id="cpf-direct" placeholder="Enter a CPF" />
+            <span class="error" id="cpf-direct-result"></span>
+          </div>
+          <div class="field">
+            <label>CNPJ</label>
+            <input id="cnpj-direct" placeholder="Enter a CNPJ" />
+            <span class="error" id="cnpj-direct-result"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- File upload -->
+      <section>
+        <h2>File validation with validateFileAndGetDataURL</h2>
+        <div class="field">
+          <label>Select a PNG or JPEG image</label>
+          <input type="file" id="file-input" accept="image/png,image/jpeg" />
+          <span class="error" id="file-result"></span>
+        </div>
+      </section>
+    </div>
+    <script type="module" src="./app.ts"></script>
+  </body>
+</html>

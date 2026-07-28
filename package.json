@@ -1,0 +1,47 @@
+{
+  "name": "validator-kit",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "import": "./lib/index.js",
+      "default": "./lib/index.js"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:lib && npm run build:dist",
+    "build:dist": "vite build --mode app",
+    "build:lib": "vite build --mode lib",
+    "preview": "vite preview --outDir dist --open",
+    "format": "biome check --write .",
+    "lint": "npm run lint:biome && npm run lint:ts",
+    "lint:biome": "biome lint --error-on-warnings . && biome check .",
+    "lint:ts": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "opencode": "npm exec opencode -- .",
+    "commit": "npm exec opencode -- run --command commit"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@biomejs/biome": "2.3.5",
+    "@testing-library/jest-dom": "7.0.0",
+    "happy-dom": "20.10.4",
+    "opencode-ai": "1.18.8",
+    "typescript": "5.9.3",
+    "vite": "8.1.5",
+    "vite-plugin-dts": "5.0.2",
+    "vitest": "4.1.9"
+  },
+  "dependencies": {
+    "dayjs": "1.11.19",
+    "zod": "4.3.5"
+  },
+  "allowScripts": {
+    "opencode-ai@1.18.8": true
+  }
+}
